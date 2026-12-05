@@ -1,29 +1,22 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+﻿import type { Metadata } from "next";
+import Navbar from "@/Components/Navbar";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Raj Barmaiya | Backend Software Development Engineer",
-  description: "Portfolio of Raj Barmaiya, a backend-focused Software Development Engineer in Ahmedabad building payment platforms, APIs, microservices and e-commerce systems.",
+  title: {
+    default: "Raj Barmaiya – Backend Software Development Engineer",
+    template: "%s – Raj Barmaiya",
+  },
+  description: "Portfolio of Raj Barmaiya, a Mumbai-based backend engineer building payments, APIs, microservices and e-commerce systems.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }

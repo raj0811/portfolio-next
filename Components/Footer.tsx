@@ -1,3 +1,3 @@
-export default function Footer() {
-  return <footer className="site-footer"><div className="wrap">© 2026 Raj Barmaiya</div></footer>;
+﻿export default function Footer() {
+  return <footer className="px-4 pt-7 pb-12 text-center text-[0.8125rem] text-muted">© 2026 Raj Barmaiya</footer>;
 }
