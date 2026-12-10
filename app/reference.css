@@ -140,7 +140,13 @@
 .hero .marquee span{padding-right:.35em}
 
 .intro{padding:clamp(5rem,12vw,11rem) var(--pad) clamp(4rem,8vw,7rem);display:grid;grid-template-columns:1.35fr .65fr;gap:4rem;max-width:1600px;margin:0 auto}
-.intro .lead{font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.25;letter-spacing:-.01em}
+.intro .lead{font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,4.6vw,4.6rem);line-height:1.1;letter-spacing:-.015em;color:var(--foreground)}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  /* one continuous gradient across the line break (slice), clipped to the glyphs.
+     Light-theme variant lives outside @scope (bottom of file): [data-theme] is on <html>, outside the scope root. */
+  .intro .lead-accent{background-image:linear-gradient(100deg,#5eead4 0%,#6cd3e8 42%,#8ea2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+}
+.intro .lead-sub{display:block;margin-top:1.5rem;font-family:var(--font-sans);font-weight:500;font-size:clamp(1.1rem,1.6vw,1.45rem);line-height:1.45;letter-spacing:0;color:var(--secondary)}
 .intro .side{font-size:1.05rem;color:var(--secondary);padding-top:.6rem}
 .intro .side p+p{margin-top:1rem}
 .intro .about-btn{grid-column:2;justify-self:start;margin-top:-1rem}
@@ -311,6 +317,9 @@ footer .bottom a:hover::after{transform:scaleX(1);transform-origin:left}
   :root:not([data-theme="light"]) .reference-home .og-link svg { color: var(--primary); }
 }
 
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  [data-theme="light"] .reference-home .intro .lead-accent { background-image: linear-gradient(100deg,#0d9488 0%,#1f86c2 42%,#4f5bd5 100%); }
+}
 [data-theme="light"] .reference-home .approach-back { color: var(--foreground); background: var(--panel-raised); }
 [data-theme="light"] .reference-home .hero .locate { background: var(--panel-raised); }
 [data-theme="light"] .reference-home .hero .globe { background: var(--border); }

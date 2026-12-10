@@ -2,7 +2,10 @@
   return (
     <section id="about" className="intro" aria-labelledby="about-title">
       <h2 id="about-title" className="sr-only">About</h2>
-      <p className="lead">I build reliable backend systems where money has to be right. Backend SDE focused on payments and microservices.</p>
+      <p className="lead">
+        I build <span className="lead-accent">reliable backend systems</span> where money has to be right.
+        <span className="lead-sub">Backend SDE focused on payments and microservices.</span>
+      </p>
       <div className="side">
           <p>{yearsOfExperience} years building production-ready APIs, microservices and integrations for fintech and D2C e-commerce. Based in Mumbai, Maharashtra.</p>
           <p>I started with full-stack training, then found I enjoy backend work most: the part where data, money and stock have to be correct every time.</p>
