@@ -1,6 +1,8 @@
 ﻿import type { Metadata } from "next";
 import Navbar from "@/Components/Navbar";
+import { GlassTransition } from "@/Components/GlassTransition";
 import "./globals.css";
+import "./reference.css";
 
 export const metadata: Metadata = {
   title: {
@@ -14,8 +16,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Navbar />
-        {children}
+        <GlassTransition>
+          <Navbar />
+          {children}
+        </GlassTransition>
       </body>
     </html>
   );

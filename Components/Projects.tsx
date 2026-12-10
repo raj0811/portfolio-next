@@ -1,24 +1,25 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { projects } from "@/app/portfolio-data";
+import { ArrowUpRight } from "lucide-react";
 import { DiagramCover, Tags } from "./PortfolioVisuals";
 
 export default function Projects() {
   return (
-    <section id="projects" className="portfolio-section">
-      <div className="wrap">
-        <div className="section-heading">
-          <h2 className="section-title">Projects</h2>
-          <span className="font-mono text-[0.8125rem] text-muted">Open a project for architecture and schema</span>
+    <section id="projects" className="og-sec">
+      <div className="og-wrap">
+        <div className="og-head">
+          <h2 className="og-h2">Projects</h2>
+          <span className="og-hint">Open a project for architecture and schema</span>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,235px),1fr))] gap-4">
+        <div className="og-cards">
           {projects.map((project) => (
-            <Link key={project.id} href={`/projects/${project.id}`} className="flex min-w-0 flex-col gap-2.5 rounded-2xl border border-line bg-surface p-5 transition hover:border-accent motion-safe:hover:-translate-y-1 sm:p-6">
-              <DiagramCover flow={project.flow} />
-              <p className="font-mono text-xs text-muted">{project.date}</p>
-              <h3 className="text-[1.1875rem]">{project.title}</h3>
-              <p className="flex-1 text-[0.90625rem] text-muted">{project.tagline}</p>
+            <Link key={project.id} href={`/projects/${project.id}`} className="og-card">
+              <DiagramCover flow={project.flow} className="thumb" />
+              <span className="date">{project.date}</span>
+              <h3>{project.title}</h3>
+              {project.tagline && <p>{project.tagline}</p>}
               <Tags items={project.stack.slice(0, 3)} />
-              <span className="text-sm font-semibold text-accent">View architecture</span>
+              <span className="og-link">View architecture <ArrowUpRight className="ar" aria-hidden="true" size={16} /></span>
             </Link>
           ))}
         </div>

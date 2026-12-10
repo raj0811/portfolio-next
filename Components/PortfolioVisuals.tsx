@@ -2,13 +2,13 @@
 
 export function Tags({ items, label = "Technologies" }: { items: string[]; label?: string }) {
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label={label}>
-      {items.map((item) => <li key={item} className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">{item}</li>)}
+    <ul className="tags flex flex-wrap gap-1.5" aria-label={label}>
+      {items.map((item) => <li key={item} className="mtag rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">{item}</li>)}
     </ul>
   );
 }
 
-export function DiagramCover({ flow, large = false }: { flow: Flow; large?: boolean }) {
+export function DiagramCover({ flow, large = false, className }: { flow: Flow; large?: boolean; className?: string }) {
   const columnWidth = 300 / (Math.max(...flow.n.map((node) => node[2])) + 1);
   const rowHeight = 120 / (Math.max(...flow.n.map((node) => node[3])) + 1);
   const height = Math.min(34, rowHeight * 0.9) * 0.44;
@@ -18,7 +18,7 @@ export function DiagramCover({ flow, large = false }: { flow: Flow; large?: bool
   }]));
 
   return (
-    <div className={`cover ${large ? "h-36 sm:h-[200px]" : "h-[120px]"}`}>
+    <div className={className ?? `cover ${large ? "h-36 sm:h-[200px]" : "h-[120px]"}`}>
       <svg viewBox="0 0 300 120" aria-hidden="true" className="block size-full">
         {flow.e.map(([from, to]) => {
           const start = positions.get(from)!;

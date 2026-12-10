@@ -1,5 +1,8 @@
 ﻿import { MessageCircle } from "lucide-react";
 
+import Link from "next/link";
+import MumbaiTime from "./MumbaiTime";
+
 const profiles = [
   {
     name: "GitHub",
@@ -36,19 +39,30 @@ export function SocialLinks() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="portfolio-section">
-      <div className="wrap">
-        <div className="rounded-[22px] border border-line bg-surface px-4 py-9 text-center sm:px-6 sm:py-14">
-          <h2 className="mb-3 text-[clamp(1.875rem,5vw,3rem)]">Let’s talk tech.</h2>
-          <p className="mx-auto mb-[26px] max-w-[46ch] text-muted">Feel free to reach out about backend engineering, payments or e-commerce. I’m happy to help.</p>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            <a className="action action-primary max-w-full wrap-anywhere" href={`mailto:${email}`}>{email}</a>
-            <a className="action" href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>
-            <WhatsAppLink />
-            <SocialLinks />
+    <footer id="contact">
+      <div className="cta">
+        <h2><span className="avatar" aria-hidden="true">RB</span><span>Let’s build<br />something reliable</span></h2>
+        <p className="sr-only">Let’s talk tech. Feel free to reach out about backend engineering, payments or e-commerce. I’m happy to help.</p>
+        <div className="divider">
+          <a className="magnet" href={`mailto:${email}`}><span className="round blue fill">Get in touch</span></a>
+        </div>
+        <div className="contact">
+          <a className="pill on-dark fill" href={`mailto:${email}`}>{email}</a>
+          <a className="pill on-dark fill" href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>
+          <a className="pill on-dark fill" href={`https://wa.me/${phone.replace(/\D/g, "")}`}>WhatsApp</a>
+        </div>
+        <div className="bottom">
+          <div className="flex flex-wrap gap-x-12 gap-y-4">
+            <div><span className="label">Version</span>© 2026 Raj Barmaiya</div>
+            <div><span className="label">Local time</span><MumbaiTime /></div>
           </div>
+          <div><span className="label">Socials</span><div className="soc flex-wrap">
+            {profiles.map(({ name, href }) => <a key={name} href={href}>{name}</a>)}
+            <a href={`https://wa.me/${phone.replace(/\D/g, "")}`}>WhatsApp</a>
+            <Link href="/resume">Resume</Link>
+          </div></div>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

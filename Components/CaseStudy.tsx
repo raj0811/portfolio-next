@@ -3,6 +3,8 @@ import type { CaseStudySection, PortfolioEntry } from "@/app/portfolio-data";
 import { WhatsAppLink } from "./Contact";
 import { DiagramCover, Tags } from "./PortfolioVisuals";
 import SystemDesign from "./SystemDesign";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "./ui/button";
 
 function DetailSection({ section }: { section: CaseStudySection }) {
   return (
@@ -38,13 +40,13 @@ export default function CaseStudy({ entry }: { entry: PortfolioEntry }) {
   const section = project ? "projects" : "experience";
 
   return (
-    <main className="wrap pt-6 pb-16 sm:pt-9 sm:pb-20">
-      <Link className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline" href={`/#${section}`}>Back to {section}</Link>
-      <p className="mb-2.5 font-mono text-[0.8125rem] text-accent">{project ? "Project" : "Experience"} · {entry.date}</p>
-      <h1 className="mb-2.5 text-[clamp(2rem,5.5vw,3.5rem)]">{entry.title}</h1>
-      {entry.company && <p className="text-muted">{entry.company} · {entry.location}</p>}
-      <p className="mt-2.5 max-w-[64ch] text-lg text-muted sm:text-[1.1875rem]">{entry.tagline ?? entry.intro}</p>
-      <div className="mt-7"><DiagramCover flow={entry.flow} large /></div>
+    <main className="reference-detail">
+      <Button className="mb-10" asChild><Link href={`/#${section}`}><ArrowLeft size={16} aria-hidden="true" /> Back to {section}</Link></Button>
+      <p className="mb-4 font-mono text-xs tracking-widest text-accent uppercase">{[project ? "Project" : "Experience", entry.date].filter(Boolean).join(" · ")}</p>
+      <h1 className="detail-title mb-4">{entry.title}</h1>
+      {(entry.company || entry.location) && <p className="text-muted">{[entry.company, entry.location].filter(Boolean).join(" · ")}</p>}
+      {(entry.tagline || entry.intro) && <p className="mt-3 max-w-[64ch] text-lg text-muted sm:text-xl">{entry.tagline ?? entry.intro}</p>}
+      <div className="reference-detail-band"><DiagramCover flow={entry.flow} large /></div>
       <div className="mt-9 grid gap-6 md:grid-cols-[1.4fr_1fr] md:gap-7">
         <section>
           <h2 className="mb-3.5 text-[1.375rem]">{project ? "About the project" : "About the company"}</h2>
