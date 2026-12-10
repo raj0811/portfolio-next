@@ -5,22 +5,27 @@ import Experience from "@/Components/Experience";
 import Projects from "@/Components/Projects";
 import Education from "@/Components/Education";
 import Contact from "@/Components/Contact";
-import Footer from "@/Components/Footer";
+import HelloLoader from "@/Components/HelloLoader";
+import { EngineeringApproach, PortfolioStats } from "@/Components/Hero";
 
 export default function Home() {
   return (
-    <>
-      <main className="relative isolate">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(ellipse_at_50%_0%,var(--accent-glow),transparent_65%)]" />
+    <div className="reference-home">
+      <HelloLoader />
+      <noscript><style>{".hello-loader{display:none}"}</style></noscript>
+      <main>
         <Hero />
         <About />
-        <Skills />
-        <Experience />
-        <Projects />
+        <PortfolioStats />
+        <EngineeringApproach />
+        <div className="og">
+          <Experience />
+          <Projects />
+          <Skills />
+        </div>
         <Education />
-        <Contact />
       </main>
-      <Footer />
-    </>
+      <Contact />
+    </div>
   );
 }
