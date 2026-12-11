@@ -1,39 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-
-// The % loader plays once per full page load, not on client-side navigation back home.
-let played = false;
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import HelloLoader, { helloPlayed } from "../HelloLoader";
 
 /**
- * Homepage root: runs the counting loader, then wires the page's DOM-level motion
+ * Homepage root: plays the "Hello" greeting, lifts the hero in as it leaves, and wires the page's DOM-level motion
  * (scroll reveals, counters, magnetic buttons, 3D tilt cards, timeline progress).
  * All listeners/observers are removed on unmount (routes can be hidden by <Activity>).
  */
 export default function HomeRoot({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(0);
-  const [loaded, setLoaded] = useState(() => played);
-  const [loaderGone, setLoaderGone] = useState(() => played);
-
-  // loader
-  useEffect(() => {
-    if (loaderGone) return;
-    played = true;
-    let n = 0, done = 0, gone = 0;
-    const tick = window.setInterval(() => {
-      n += Math.ceil((100 - n) / 7);
-      setCount(n);
-      if (n >= 100) {
-        window.clearInterval(tick);
-        done = window.setTimeout(() => {
-          setLoaded(true);
-          gone = window.setTimeout(() => setLoaderGone(true), 1100);
-        }, 200);
-      }
-    }, 45);
-    return () => { window.clearInterval(tick); window.clearTimeout(done); window.clearTimeout(gone); };
-  }, [loaderGone]);
+  const [loaded, setLoaded] = useState(helloPlayed);
+  const reveal = useCallback(() => setLoaded(true), []);
 
   // page motion
   useEffect(() => {
@@ -143,11 +121,7 @@ export default function HomeRoot({ children }: { children: ReactNode }) {
 
   return (
     <div ref={root} className={`rb-home${loaded ? " loaded" : ""}`}>
-      {!loaderGone && (
-        <div className={`rb-loader${loaded ? " done" : ""}`} aria-hidden="true">
-          <div className="count"><b>{count}</b><span>%</span></div>
-        </div>
-      )}
+      <HelloLoader onReveal={reveal} />
       {children}
     </div>
   );

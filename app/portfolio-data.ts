@@ -658,6 +658,9 @@ export const site = {
   } as Record<string, { label: string; href: string }>,
 };
 
+export type SkillShape = "circle" | "square" | "pill" | "hexagon" | "octagon" | "pentagon";
+export type PlaygroundSkill = { label: string; color: string; icon: string; shape: SkillShape };
+
 export const home = {
   meta: {
     title: "Raj Barmaiya — Software Development Engineer, Backend & Payments",
@@ -687,11 +690,27 @@ export const home = {
     zeroG: "Zero‑G",
     shake: "Shake",
     add: "+ Add",
+    /** icon: a key of the playground's icon map (brand logos from simple-icons, concepts from lucide). */
     skills: [
-      ["React", "#3ee6ff"], ["Next.js", "#ecebf3"], ["Node.js", "#c8ff3e"], ["NestJS", "#ff5c8a"], ["MongoDB", "#4ade80"], ["AWS", "#ffb547"],
-      ["TypeScript", "#5b9dff"], ["GraphQL", "#ff5cc8"], ["Docker", "#3ea8ff"], ["Razorpay", "#8b6cff"], ["UI / UX", "#c8ff3e"], ["Animations", "#ff5c8a"],
-      ["REST APIs", "#ecebf3"], ["Webhooks", "#ffb547"], ["CSS", "#3ee6ff"], ["Vercel", "#ecebf3"], ["SEO", "#4ade80"], ["Microservices", "#8b6cff"],
-    ] as [label: string, color: string][],
+      { label: "React", color: "#3ee6ff", icon: "react", shape: "hexagon" },
+      { label: "Next.js", color: "#ecebf3", icon: "nextjs", shape: "circle" },
+      { label: "Node.js", color: "#c8ff3e", icon: "nodejs", shape: "hexagon" },
+      { label: "NestJS", color: "#ff5c8a", icon: "nestjs", shape: "square" },
+      { label: "MongoDB", color: "#4ade80", icon: "mongodb", shape: "pill" },
+      { label: "AWS", color: "#ffb547", icon: "cloud", shape: "octagon" },
+      { label: "TypeScript", color: "#5b9dff", icon: "typescript", shape: "square" },
+      { label: "GraphQL", color: "#ff5cc8", icon: "graphql", shape: "pentagon" },
+      { label: "Docker", color: "#3ea8ff", icon: "docker", shape: "pill" },
+      { label: "Razorpay", color: "#8b6cff", icon: "razorpay", shape: "circle" },
+      { label: "UI / UX", color: "#c8ff3e", icon: "pen", shape: "pentagon" },
+      { label: "Animations", color: "#ff5c8a", icon: "sparkles", shape: "circle" },
+      { label: "REST APIs", color: "#ecebf3", icon: "braces", shape: "square" },
+      { label: "Webhooks", color: "#ffb547", icon: "webhook", shape: "hexagon" },
+      { label: "CSS", color: "#3ee6ff", icon: "css", shape: "octagon" },
+      { label: "Vercel", color: "#ecebf3", icon: "vercel", shape: "pentagon" },
+      { label: "SEO", color: "#4ade80", icon: "search", shape: "circle" },
+      { label: "Microservices", color: "#8b6cff", icon: "boxes", shape: "pill" },
+    ] as PlaygroundSkill[],
   },
   marquee: ["Payments", "that reconcile", "Backend", "built to scale", "E‑commerce", "checkout that works", "Integrations", "that fail safely"],
   services: {

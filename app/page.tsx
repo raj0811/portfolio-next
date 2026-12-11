@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <noscript>
-        <style>{".rb-loader{display:none}.rb-home .rv,.rb-home .split .w>span,.rb-home .hero h1 .line>span{opacity:1;transform:none}"}</style>
+        <style>{".hello-loader{display:none}.rb-home .rv,.rb-home .split .w>span,.rb-home .hero h1 .line>span{opacity:1;transform:none}"}</style>
       </noscript>
       <HomePage />
     </>

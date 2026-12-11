@@ -18,7 +18,11 @@ const words: [word: string, lang: string][] = [
 // Plays once per full page load (refresh / first visit), not on client-side navigation back home.
 let played = false;
 
-export default function HelloLoader() {
+/** True once the greeting has played in this page load (it is skipped on client-side returns). */
+export const helloPlayed = () => played;
+
+/** `onReveal` fires as the greeting starts sliding away, so the page underneath can animate in. */
+export default function HelloLoader({ onReveal }: { onReveal?: () => void }) {
   const [visible, setVisible] = useState(() => !played);
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState(false);
@@ -45,9 +49,10 @@ export default function HelloLoader() {
   // mid-slide (route preserved by <Activity>) the transition never ends; the timer restarts on show.
   useEffect(() => {
     if (!done) return;
+    onReveal?.();
     const timer = window.setTimeout(() => setVisible(false), 950);
     return () => window.clearTimeout(timer);
-  }, [done]);
+  }, [done, onReveal]);
 
   if (!visible) return null;
   const [word, lang] = words[index];

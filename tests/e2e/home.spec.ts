@@ -22,7 +22,7 @@ async function scrollThrough(page: Page) {
 test("homepage sections render, reveal and log no errors", async ({ page }, info) => {
   const errors = collectErrors(page);
   await page.goto("/");
-  await expect(page.locator(".rb-loader")).toHaveCount(0, { timeout: 8000 });
+  await expect(page.locator(".hello-loader")).toHaveCount(0, { timeout: 8000 });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("I build reliable backend systems");
   for (const id of ["services", "work", "approach", "experience", "process", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
@@ -41,7 +41,7 @@ test("homepage is fully readable with reduced motion", async ({ browser }) => {
   const page = await context.newPage();
   const errors = collectErrors(page);
   await page.goto("/");
-  await expect(page.locator(".rb-loader")).toBeHidden();
+  await expect(page.locator(".hello-loader")).toBeHidden();
   await page.locator("#contact").scrollIntoViewIfNeeded();
   for (const el of await page.locator(".rb-home .rv").all()) await expect(el).toHaveCSS("opacity", "1");
   expect(errors).toEqual([]);
