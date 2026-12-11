@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, Suspense, useContext, useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { shatterPage, type GlassHandle, type Point } from "./glass-shatter";
 
 type GlassController = {
@@ -45,11 +45,30 @@ export function GlassTransition({ children }: { children: ReactNode }) {
       }
     },
     ready(href) {
-      if (active.current?.href === href) active.current.reveal();
+      const current = active.current;
+      if (!current) return;
+      const target = new URL(current.href, window.location.href).pathname;
+      if (current.href === href || target === href) current.reveal();
     },
   };
 
-  return <GlassContext.Provider value={controller}>{children}</GlassContext.Provider>;
+  return (
+    <GlassContext.Provider value={controller}>
+      {children}
+      <Suspense fallback={null}><RouteWatcher /></Suspense>
+    </GlassContext.Provider>
+  );
+}
+
+/**
+ * Any committed route change counts as "destination rendered", so every page can be a target
+ * without rendering <GlassDestination> itself (hash targets such as "/#work" resolve to "/").
+ */
+function RouteWatcher() {
+  const glass = useContext(GlassContext);
+  const pathname = usePathname();
+  useEffect(() => { glass?.ready(pathname); }, [glass, pathname]);
+  return null;
 }
 
 /** Rendered by the destination page: signals that it has mounted, so the glass may fall away. */

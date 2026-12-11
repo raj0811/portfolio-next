@@ -1,4 +1,6 @@
-﻿import Link from "next/link";
+import { GlassLink } from "./GlassTransition";
+import DetailMotion from "@/Components/DetailMotion";
+import AccentTitle from "./AccentTitle";
 import type { CaseStudySection, PortfolioEntry } from "@/app/portfolio-data";
 import { WhatsAppLink } from "./Contact";
 import { DiagramCover, Tags } from "./PortfolioVisuals";
@@ -38,12 +40,13 @@ function DetailSection({ section }: { section: CaseStudySection }) {
 export default function CaseStudy({ entry }: { entry: PortfolioEntry }) {
   const project = !entry.company;
   const section = project ? "projects" : "experience";
+  const anchor = project ? "work" : "experience";
 
   return (
     <main className="reference-detail">
-      <Button className="mb-10" asChild><Link href={`/#${section}`}><ArrowLeft size={16} aria-hidden="true" /> Back to {section}</Link></Button>
+      <Button className="mb-10" asChild><GlassLink href={`/#${anchor}`}><ArrowLeft size={16} aria-hidden="true" /> Back to {section}</GlassLink></Button>
       <p className="mb-4 font-mono text-xs tracking-widest text-accent uppercase">{[project ? "Project" : "Experience", entry.date].filter(Boolean).join(" · ")}</p>
-      <h1 className="detail-title mb-4">{entry.title}</h1>
+      <h1 className="detail-title mb-4"><AccentTitle text={entry.title} /></h1>
       {(entry.company || entry.location) && <p className="text-muted">{[entry.company, entry.location].filter(Boolean).join(" · ")}</p>}
       {(entry.tagline || entry.intro) && <p className="mt-3 max-w-[64ch] text-lg text-muted sm:text-xl">{entry.tagline ?? entry.intro}</p>}
       <div className="reference-detail-band"><DiagramCover flow={entry.flow} large /></div>
@@ -95,6 +98,7 @@ export default function CaseStudy({ entry }: { entry: PortfolioEntry }) {
           <WhatsAppLink label="Send feedback on WhatsApp" />
         </section>
       )}
+    <DetailMotion />
     </main>
   );
 }

@@ -606,3 +606,222 @@ export const resumeSkills = {
     "Agentic coding workflows"
   ]
 };
+
+/* ------------------------------------------------------------------------------------------
+ * Site shell + homepage content. Presentation components read only from here, so a future
+ * API replaces this block, not the components.
+ * ---------------------------------------------------------------------------------------- */
+
+/** A run of text with an optional typographic treatment. */
+export type Segment = [text: string, style?: "serif" | "outline" | "bold"];
+
+export const contact = {
+  email: "rpbarmaiya@gmail.com",
+  enquiryHref: "mailto:rpbarmaiya@gmail.com?subject=Hello%20Raj",
+  whatsapp: "https://wa.me/917000061754",
+  github: "https://github.com/raj0811",
+  linkedin: "https://www.linkedin.com/in/raj-barmaiya-40885221b/",
+  resume: "/resume",
+};
+
+export const site = {
+  logo: "RB",
+  nav: [
+    { label: "Expertise", id: "services" },
+    { label: "Approach", id: "approach" },
+    { label: "Work", id: "work" },
+    { label: "Experience", id: "experience" },
+    { label: "Process", id: "process", homeOnly: true },
+  ],
+  hire: { label: "Open to new roles", id: "contact" },
+  copyright: "© 2026 Raj Barmaiya",
+  footerNote: "Designed & built with care · Mumbai, IN",
+  cta: {
+    title: [["Interested in "], ["working", "serif"]] as Segment[],
+    titleEnd: "together?",
+    body: "Open to backend and full‑stack roles in fintech and e‑commerce. I reply within 24 hours.",
+    primary: { label: "Get in touch ↗", href: contact.enquiryHref },
+    secondary: { label: "WhatsApp", href: contact.whatsapp },
+  },
+  /** "Next" link in each detail page footer, keyed by route. */
+  next: {
+    "/fintech": { label: "Next approach: DevOps & Scalability →", href: "/devops" },
+    "/devops": { label: "Next approach: AI Agents I Use →", href: "/ai-agents" },
+    "/ai-agents": { label: "Next approach: Fintech / Payment Gateways →", href: "/fintech" },
+    "/projects/sprint": { label: "Next project: Payment Gateway Optimizer →", href: "/projects/optimizer" },
+    "/projects/optimizer": { label: "Next project: Canteen Payment Solution →", href: "/projects/canteen" },
+    "/projects/canteen": { label: "Next project: Hotel Management System →", href: "/projects/hotel" },
+    "/projects/hotel": { label: "Next project: Sprint Board →", href: "/projects/sprint" },
+    "/experience/alphamale": { label: "Next: Founding Engineer · ClearN →", href: "/experience/thrivedge" },
+    "/experience/thrivedge": { label: "Next: Backend Developer · Magicstep →", href: "/experience/magicstep" },
+    "/experience/magicstep": { label: "Next: Full-Stack Engineer · Alpha Male →", href: "/experience/alphamale" },
+  } as Record<string, { label: string; href: string }>,
+};
+
+export type SkillShape = "circle" | "square" | "pill" | "hexagon" | "octagon" | "pentagon";
+export type PlaygroundSkill = { label: string; color: string; icon: string; shape: SkillShape };
+
+export const home = {
+  meta: {
+    title: "Raj Barmaiya — Software Development Engineer, Backend & Payments",
+    description: "Raj Barmaiya — Software Development Engineer in Mumbai building reliable backend systems, payment gateway integrations and e-commerce platforms.",
+  },
+  hero: {
+    badge: "Raj Barmaiya · Software Engineer · Mumbai",
+    clockPrefix: "IST",
+    clockSuffix: "3.5+ yrs shipping",
+    lines: [
+      [["I build "], ["reliable", "serif"]],
+      [["backend", "outline"], [" systems"]],
+      [["where money has"]],
+      [["to be "], ["right.", "serif"]],
+    ] as Segment[][],
+    intro: [
+      [["3.5+ years", "bold"], [" building "], ["production-ready APIs, microservices and integrations", "bold"], [" for fintech and D2C e-commerce. Based in Mumbai, Maharashtra."]],
+      [["I started with full-stack training, then found I enjoy backend work most: the part where "], ["data, money and stock have to be correct every time.", "bold"]],
+      [["I like clear APIs, careful integrations and systems that behave well when something fails. I build reliable webhook integrations for payment workflows and enjoy mentoring other engineers."]],
+    ] as Segment[][],
+    primary: { label: "Get in touch", id: "contact" },
+    secondary: { label: "See my work", id: "work" },
+  },
+  playground: {
+    title: "// my_stack.physics()",
+    tip: "drag · throw · click empty space to blast",
+    zeroG: "Zero‑G",
+    shake: "Shake",
+    add: "+ Add",
+    /** icon: a key of the playground's icon map (brand logos from simple-icons, concepts from lucide). */
+    skills: [
+      { label: "React", color: "#3ee6ff", icon: "react", shape: "hexagon" },
+      { label: "Next.js", color: "#ecebf3", icon: "nextjs", shape: "circle" },
+      { label: "Node.js", color: "#c8ff3e", icon: "nodejs", shape: "hexagon" },
+      { label: "NestJS", color: "#ff5c8a", icon: "nestjs", shape: "square" },
+      { label: "MongoDB", color: "#4ade80", icon: "mongodb", shape: "pill" },
+      { label: "AWS", color: "#ffb547", icon: "cloud", shape: "octagon" },
+      { label: "TypeScript", color: "#5b9dff", icon: "typescript", shape: "square" },
+      { label: "GraphQL", color: "#ff5cc8", icon: "graphql", shape: "pentagon" },
+      { label: "Docker", color: "#3ea8ff", icon: "docker", shape: "pill" },
+      { label: "Razorpay", color: "#8b6cff", icon: "razorpay", shape: "circle" },
+      { label: "UI / UX", color: "#c8ff3e", icon: "pen", shape: "pentagon" },
+      { label: "Animations", color: "#ff5c8a", icon: "sparkles", shape: "circle" },
+      { label: "REST APIs", color: "#ecebf3", icon: "braces", shape: "square" },
+      { label: "Webhooks", color: "#ffb547", icon: "webhook", shape: "hexagon" },
+      { label: "CSS", color: "#3ee6ff", icon: "css", shape: "octagon" },
+      { label: "Vercel", color: "#ecebf3", icon: "vercel", shape: "pentagon" },
+      { label: "SEO", color: "#4ade80", icon: "search", shape: "circle" },
+      { label: "Microservices", color: "#8b6cff", icon: "boxes", shape: "pill" },
+    ] as PlaygroundSkill[],
+  },
+  marquee: ["Payments", "that reconcile", "Backend", "built to scale", "E‑commerce", "checkout that works", "Integrations", "that fail safely"],
+  services: {
+    eyebrow: "What I work on",
+    title: [["Engineering experience in "], ["fintech", "serif"], [" and e‑commerce"]] as Segment[],
+    intro: "I’m a software development engineer with 3.5+ years of experience building fintech and e‑commerce products — from payment gateway integrations to checkout flows running in production.",
+    items: [
+      { num: "01 / core focus", icon: "payments", color: "#c8ff3e", feature: true, title: "Payment Gateways", body: "Integrated Cashfree, Razorpay, Easebuzz, CCAvenue and PayU, with split payments, refunds and settlement reconciliation.", tags: ["Webhooks", "Idempotency", "Reconciliation"] },
+      { num: "02", icon: "backend", color: "#3ee6ff", title: "Backend & Microservices", body: "APIs and services in Node.js and NestJS, built to retry safely and fail predictably.", tags: ["Node.js", "NestJS", "GraphQL"] },
+      { num: "03", icon: "store", color: "#ff5c8a", title: "E‑commerce Platforms", body: "D2C storefront, admin panel and checkout, integrated with Shiprocket and WhatsApp.", tags: ["Next.js", "MongoDB", "Checkout"] },
+      { num: "04", icon: "cloud", color: "#8b6cff", title: "Cloud & Delivery", body: "AWS deployments with CI/CD, load balancing, auto scaling and a fixed outbound IP for gateways.", tags: ["AWS", "CI/CD", "Docker"] },
+    ] as { num: string; icon: "payments" | "backend" | "store" | "cloud"; color: string; feature?: boolean; title: string; body: string; tags: string[] }[],
+  },
+  stats: [
+    { to: 3.5, decimals: 1, suffix: "+", label: "Years building production software" },
+    { to: 500, decimals: 0, suffix: "+", label: "Institutions running on systems I built" },
+    { to: 99.9, decimals: 1, suffix: "%", label: "Uptime with p95 under 300 ms" },
+    { to: 5, decimals: 0, suffix: "×", label: "Payment gateways integrated end‑to‑end" },
+  ],
+  work: {
+    eyebrow: "Selected work",
+    title: [["Things I've "], ["shipped", "serif"]] as Segment[],
+    items: [
+      { id: "sprint", index: "01 · 2026", title: "Sprint Board", body: "Jira‑style sprint planning with a drag‑and‑drop workflow canvas.", color: "#8b6cff", preview: "board" },
+      { id: "optimizer", index: "02 · 2024", title: "Payment Optimizer", body: "Centralised payment creation with rule‑based routing across gateways.", color: "#c8ff3e", preview: "routing" },
+      { id: "canteen", index: "03 · 2025", title: "Canteen Payments", body: "ERP‑integrated digital ordering with capture‑at‑will payments.", color: "#ff5c8a", preview: "bars" },
+      { id: "hotel", index: "04 · 2023", title: "Hotel Manager", body: "Guest lifecycle, tax‑compliant invoices and PDF reporting.", color: "#3ee6ff", preview: "rows" },
+    ] as { id: string; index: string; title: string; body: string; color: string; preview: "board" | "routing" | "bars" | "rows" }[],
+  },
+  approach: {
+    eyebrow: "Approach",
+    title: [["My engineering "], ["experience", "serif"], [" and approach"]] as Segment[],
+    link: "Read my approach ↗",
+    items: [
+      { href: "/fintech", num: "01", color: "#c8ff3e", visual: "pay", title: "Fintech / Payment Gateways", body: "Explore the payment flows I built, gateway integrations, and what I learned along the way." },
+      { href: "/devops", num: "02", color: "#3ee6ff", visual: "ops", title: "DevOps & Scalability", body: "See how I deploy on AWS, scale with load balancers, and keep payment gateway traffic on a fixed IP." },
+      { href: "/ai-agents", num: "03", color: "#8b6cff", visual: "ai", title: "AI Agents I Use", body: "How I use AI in the terminal and desktop apps for code, UI, images, and product copy." },
+    ] as { href: string; num: string; color: string; visual: "pay" | "ops" | "ai"; title: string; body: string }[],
+    terminal: { prompt: "> claude ", typed: "build checkout ui" },
+  },
+  mistakes: {
+    eyebrow: "Lessons",
+    title: [["What I "], ["messed up", "serif"], [" and how I fixed it"]] as Segment[],
+    intro: "Three incidents that taught me how to recover data, reconcile payments, and get an API back online.",
+    link: "Read the full story ↗",
+    colors: { "deleted-table": "#ff5c8a", "split-payments": "#c8ff3e", "domain-expiry": "#3ee6ff" } as Record<Incident["id"], string>,
+  },
+  experience: {
+    eyebrow: "Experience",
+    title: [["Early engineer at "], ["3 startups", "serif"]] as Segment[],
+    intro: "I join early, own the hard parts, and ship. From backend developer to founding engineer and team lead — I care about systems where data, money and stock have to be right.",
+    resumeLabel: "View resume",
+    detailsLabel: "View architecture & details",
+    jobs: [
+      { id: "alphamale", when: "Nov 2026 — Present · Mumbai", role: "Full‑Stack Engineer", company: "Alpha Male", url: "https://www.alphamale.co.in/", body: "Built the brand's e‑commerce site and store admin panel, deployed on AWS.", chips: ["Next.js", "NestJS", "MongoDB", "AWS"] },
+      { id: "thrivedge", when: "Nov 2023 — Sep 2026 · Mumbai", role: "Founding Engineer & Lead", company: "ClearN", url: "https://www.clearn.in/", body: "Unified payment microservices and reconciliation engine for 500+ institutions — 2,000+ transactions/day, ₹25–30 Cr monthly, ~50% less manual reconciliation, test coverage 0.5% → 80%.", chips: ["Node.js", "NestJS", "React", "GraphQL", "Webhooks"] },
+      { id: "magicstep", when: "Mar 2023 — Oct 2023 · Remote", role: "Backend Developer", company: "Magicstep", url: "https://www.linkedin.com/company/magicstep", body: "Owned an inventory & billing platform for grocery retail and a hotel guest‑management module.", chips: ["Node.js", "MongoDB", "REST APIs"] },
+    ],
+  },
+  process: {
+    eyebrow: "How I work",
+    title: [["From spec to "], ["production", "serif"]] as Segment[],
+    steps: [
+      { title: "Understand", body: "Clarify requirements, edge cases and failure modes before writing code." },
+      { title: "Design", body: "Plan APIs, data models and integration flows that are easy to reason about." },
+      { title: "Build & test", body: "Ship in small, reviewed increments with tests around the critical paths." },
+      { title: "Release & monitor", body: "Deploy through CI/CD, watch logs and metrics, and reconcile what matters." },
+    ],
+  },
+  contact: {
+    eyebrow: "Get in touch",
+    /** "\n" marks a line break. */
+    title: [["Let's build \nsomething "], ["reliable", "serif"]] as Segment[],
+    body: "Open to backend and full‑stack roles in fintech and e‑commerce. Reach out about a role or a system you're building — I reply within 24 hours.",
+    orb: ["Say", "hello ↗"],
+    ring: "• OPEN TO NEW ROLES • BACKEND • PAYMENTS • E‑COMMERCE ",
+    links: [
+      { label: "WhatsApp ↗", href: contact.whatsapp, external: true },
+      { label: contact.email, href: `mailto:${contact.email}` },
+      { label: "GitHub ↗", href: contact.github, external: true },
+      { label: "LinkedIn ↗", href: contact.linkedin, external: true },
+    ],
+  },
+};
+
+/* Incidents: what went wrong and how it was recovered (homepage teaser + /mistakes page). */
+export type Incident = { id: "deleted-table" | "split-payments" | "domain-expiry"; title: string; summary: string; impact: string; fix: string; lesson: string };
+
+export const incidents: Incident[] = [
+  {
+    id: "deleted-table",
+    summary: "Restored from backup, then rebuilt the missing transactions from logs and payment webhooks.",
+    title: "I accidentally deleted an entire table",
+    impact: "Very early in my career, I accidentally deleted an entire database table that held transaction records. The backup restored most of the data, but some transactions were still missing.",
+    fix: "I compared the restored records with our application logs and saved payment webhook logs to identify the missing transactions. I wrote a backfill script to reinsert those records and preserve their original created_at and updated_at timestamps.",
+    lesson: "I learned to double-check the target before running destructive queries, test backups by restoring them, and keep enough transaction history to recover records that a backup misses.",
+  },
+  {
+    id: "split-payments",
+    summary: "Over ₹10 lakh settled to the wrong account — corrected by re-routing new payments until the balance was right.",
+    title: "A split-payment configuration sent money to the wrong account",
+    impact: "We misconfigured the destination IDs for split payments, so settlement went to one account. More than ₹10 lakh landed in the split account instead of the main account. The institution told us that transferring the money back required approval and would take time.",
+    fix: "I temporarily routed the portion of new payments due to the split account to the main account to offset the difference. When that portion was larger than the remaining adjustment, I split it again. The main account received only what it was still owed, and the rest went to the split account. I resumed normal routing once the balance was corrected.",
+    lesson: "I learned to verify destination IDs against actual settlements, reconcile each account separately, and cap any correction at the outstanding difference.",
+  },
+  {
+    id: "domain-expiry",
+    summary: "Stood up a fallback domain, moved DNS to Route 53, then redirected traffic back once .com returned.",
+    title: "An expired domain took our APIs offline",
+    impact: "At a previous organisation, our .com domain expired and clients could no longer reach our APIs. Access took time to return after renewal. I was a fresher then, and seeing a domain expiry take down every API made a big impression on me.",
+    fix: "We registered the matching .in domain as a temporary endpoint and asked clients to use it. We moved DNS hosting from Squarespace to Amazon Route 53. Once the .com domain was reachable again, we redirected .in traffic back to it.",
+    lesson: "I learned that renewals need a clear owner and reminders, and that a fallback endpoint and timely client updates can make an outage easier to handle.",
+  },
+];

@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from "next";
+import DetailMotion from "@/Components/DetailMotion";
+import { GlassLink } from "@/Components/GlassTransition";
 import { ArrowDown, ArrowRight, CheckCircle2, CloudUpload, Code2, GitBranch, GitPullRequest, Server, ShieldCheck } from "lucide-react";
 import { Tags } from "@/Components/PortfolioVisuals";
 import ScalingDemo from "@/Components/ScalingDemo";
@@ -97,10 +98,10 @@ function DocLink({ href, children }: { href: string; children: string }) {
 
 export default function DevOpsPage() {
   return (
-    <main className="wrap pt-6 pb-16 sm:pt-9 sm:pb-20">
-      <Link href="/#devops" className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline">Back to portfolio</Link>
+    <main className="reference-detail wrap pt-6 pb-16 sm:pt-9 sm:pb-20">
+      <GlassLink data-back href="/#approach" className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline">Back to portfolio</GlassLink>
       <header className="mb-6 max-w-[75ch]">
-        <h1 className="text-[clamp(2rem,5.5vw,3.5rem)]">DevOps &amp; Scalability</h1>
+        <h1 className="text-[clamp(2rem,5.5vw,3.5rem)]">DevOps &amp; <em className="accent-word">Scalability</em></h1>
         <p className="mt-3 mb-4 text-muted">
           I’ve used AWS to deploy and operate backend applications. My experience includes EC2, Elastic Beanstalk, CI/CD pipelines, load balancers, nginx and AWS Certificate Manager. I’ve also worked with S3 for storage, SES for email and SQS for asynchronous jobs.
         </p>
@@ -255,6 +256,7 @@ export default function DevOpsPage() {
           </div>
         </section>
       </div>
+      <DetailMotion />
     </main>
   );
 }
