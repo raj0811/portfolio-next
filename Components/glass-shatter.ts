@@ -105,7 +105,7 @@ function fracture(width: number, height: number, impact: Point) {
 /** Clone of the visible page, with off-screen subtrees skipped (sized, but not painted). */
 function snapshot(height: number) {
   const sources = [...document.body.children].filter(
-    (node): node is HTMLElement => node instanceof HTMLElement && !SKIP.has(node.tagName) && !node.hasAttribute("data-glass-overlay"),
+    (node): node is HTMLElement => node instanceof HTMLElement && !SKIP.has(node.tagName) && !node.hasAttribute("data-glass-overlay") && !node.hasAttribute("data-glass-skip"),
   );
   const body = document.body.getBoundingClientRect();
   const bodyStyle = getComputedStyle(document.body);
@@ -136,6 +136,8 @@ function snapshot(height: number) {
   for (const source of sources) {
     const copy = source.cloneNode(true) as HTMLElement;
     prune(source, copy, 0);
+    // hover-only overlays (e.g. the project preview) must not freeze into the glass
+    copy.querySelectorAll<HTMLElement>("[data-glass-skip]").forEach((node) => { node.style.visibility = "hidden"; });
     page.append(copy);
     originals.push(source, ...source.querySelectorAll("*"));
   }

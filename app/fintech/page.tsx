@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from "next";
+import DetailMotion from "@/Components/DetailMotion";
+import { GlassLink } from "@/Components/GlassTransition";
 import { ArrowDown, Check, CreditCard, GitBranch, Landmark, RotateCcw } from "lucide-react";
 import GatewayRoutingFlow from "@/Components/GatewayRoutingFlow";
 import PaymentFlow from "@/Components/PaymentFlow";
@@ -116,11 +117,11 @@ const checklist = [
 
 export default function FintechPage() {
   return (
-    <main className="pt-6 pb-16 sm:pt-9 sm:pb-20">
+    <main className="reference-detail pt-6 pb-16 sm:pt-9 sm:pb-20">
       <div className="wrap">
-        <Link href="/#fintech" className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline">Back to portfolio</Link>
+        <GlassLink data-back href="/#approach" className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline">Back to portfolio</GlassLink>
         <header className="mb-8 max-w-[75ch]">
-          <h1 className="text-[clamp(2rem,5.5vw,3.5rem)]">Fintech / Payment Gateways</h1>
+          <h1 className="text-[clamp(2rem,5.5vw,3.5rem)]">Fintech / Payment <em className="accent-word">Gateways</em></h1>
           <p className="mt-3 mb-4 text-muted">
             I worked across 5+ payment gateways at Thrivedge Edutech, including Cashfree, Easebuzz, Razorpay, CCAvenue and PayU. I built a common payment API, provider adapters, webhook processing and settlement reconciliation for education institutions, plus capture-at-will ordering for college canteens.
           </p>
@@ -191,8 +192,8 @@ export default function FintechPage() {
             <GatewayRoutingFlow />
             <p className="mt-4 max-w-[76ch] text-muted">With a 60/40 target, if gateway A has handled 65% of the measured volume, the optimizer can favour eligible gateway B for the next new payment. Existing attempts, captures and refunds stay with the gateway that owns them.</p>
             <div className="mt-1 flex flex-wrap gap-x-5">
-              <Link href="/projects/optimizer" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Payment Gateway Optimizer</Link>
-              <Link href="/projects/canteen" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Canteen Payment Solution</Link>
+              <GlassLink href="/projects/optimizer" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Payment Gateway Optimizer</GlassLink>
+              <GlassLink href="/projects/canteen" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Canteen Payment Solution</GlassLink>
             </div>
           </section>
 
@@ -255,6 +256,7 @@ export default function FintechPage() {
           </section>
         </div>
       </div>
+      <DetailMotion />
     </main>
   );
 }

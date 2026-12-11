@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import DetailMotion from "@/Components/DetailMotion";
+import { GlassLink } from "@/Components/GlassTransition";
 import { Code2, Image, PencilLine, Server } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -32,10 +33,10 @@ const workflow = [
 
 export default function AiAgentsPage() {
   return (
-    <main className="wrap pt-6 pb-16 sm:pt-9 sm:pb-20">
-      <Link href="/#ai-agents" className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline">Back to portfolio</Link>
+    <main className="reference-detail wrap pt-6 pb-16 sm:pt-9 sm:pb-20">
+      <GlassLink data-back href="/#approach" className="mb-5 inline-flex min-h-11 items-center font-medium text-accent hover:underline">Back to portfolio</GlassLink>
       <header className="mb-6 max-w-[68ch]">
-        <h1 className="text-[clamp(2rem,5.5vw,3.5rem)]">AI Agents I Use</h1>
+        <h1 className="text-[clamp(2rem,5.5vw,3.5rem)]">AI Agents I <em className="accent-word">Use</em></h1>
         <p className="mt-3 text-muted">
           I’ve worked with Codex, Claude, Kiro, and GitHub Copilot. Most of my vibe coding happens in the terminal with Kiro, Claude, and Codex. I switch to desktop apps when I want to generate UI concepts or images.
         </p>
@@ -51,6 +52,7 @@ export default function AiAgentsPage() {
           </div>
         ))}
       </dl>
+      <DetailMotion />
     </main>
   );
 }
