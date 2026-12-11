@@ -621,6 +621,7 @@ export const contact = {
   whatsapp: "https://wa.me/917000061754",
   github: "https://github.com/raj0811",
   linkedin: "https://www.linkedin.com/in/raj-barmaiya-40885221b/",
+  instagram: "https://www.instagram.com/raj.082000/",
   resume: "/resume",
 };
 
@@ -682,6 +683,14 @@ export const home = {
       [["I like clear APIs, careful integrations and systems that behave well when something fails. I build reliable webhook integrations for payment workflows and enjoy mentoring other engineers."]],
     ] as Segment[][],
     primary: { label: "Get in touch", id: "contact" },
+    /** icon: github | linkedin | whatsapp | mail | instagram */
+    socials: [
+      { label: "GitHub", href: contact.github, icon: "github" },
+      { label: "LinkedIn", href: contact.linkedin, icon: "linkedin" },
+      { label: "WhatsApp", href: contact.whatsapp, icon: "whatsapp" },
+      { label: "Email", href: `mailto:${contact.email}`, icon: "mail" },
+      { label: "Instagram", href: contact.instagram, icon: "instagram" },
+    ],
     secondary: { label: "See my work", id: "work" },
   },
   playground: {

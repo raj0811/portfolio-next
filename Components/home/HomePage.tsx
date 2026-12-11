@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { Mail } from "lucide-react";
+import { siGithub, siInstagram, siWhatsapp } from "simple-icons";
 import { contact, home, incidents, projects, site } from "@/app/portfolio-data";
 import { GlassLink } from "../GlassTransition";
 import Clock from "./Clock";
@@ -13,6 +15,17 @@ const ArrowUpRight = ({ width = 18, weight = 2.4 }: { width?: number; weight?: n
 const ArrowRight = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
+
+const logo = (path: string) => <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d={path} /></svg>;
+// LinkedIn is not in simple-icons or lucide (trademark); this is the mark the old contact section used.
+const linkedinPath = "M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zM4.94 13.4V6.17H2.54v7.23zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.26-1.35-1.26s-1.37.55-1.37 1.26c0 .7.52 1.25 1.34 1.25zM13.6 13.4V9.25c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.17 1.2V6.17H6.25c.03.68 0 7.23 0 7.23h2.41V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.88z";
+const socialIcons: Record<string, React.ReactNode> = {
+  github: logo(siGithub.path),
+  linkedin: <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d={linkedinPath} /></svg>,
+  whatsapp: logo(siWhatsapp.path),
+  instagram: logo(siInstagram.path),
+  mail: <Mail size={19} strokeWidth={2} aria-hidden="true" />,
+};
 
 const serviceIcons = {
   payments: <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20M6 15h4" /></>,
@@ -59,6 +72,15 @@ export default function HomePage() {
                 <a href={`#${hero.primary.id}`} className="btn primary magnetic"><div className="fill" /><span>{hero.primary.label}</span><ArrowUpRight /></a>
                 <a href={`#${hero.secondary.id}`} className="btn ghost magnetic"><div className="fill" /><span>{hero.secondary.label}</span></a>
               </div>
+              <ul className="socials" aria-label="Social links">
+                {hero.socials.map((social) => (
+                  <li key={social.label}>
+                    <a href={social.href} aria-label={social.label} title={social.label} {...(social.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      {socialIcons[social.icon]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <Playground copy={playground} />
           </div>

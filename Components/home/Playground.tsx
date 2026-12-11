@@ -122,6 +122,7 @@ export default function Playground({ copy }: { copy: Copy }) {
         // Matter centres polygons on their centroid; ours are regular, so centroid = centre.
         el.style.transform = `translate(${body.position.x - bw / 2}px,${body.position.y - bh / 2}px) rotate(${body.angle}rad) scale(${scale})`;
         el.style.setProperty("--a", `${-body.angle}rad`); // labels stay upright while the shape spins
+        el.style.setProperty("--flip", Math.cos(body.angle) < 0 ? "180deg" : "0deg"); // pills: never upside down
       }
     }
 
