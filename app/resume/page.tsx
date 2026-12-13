@@ -1,11 +1,16 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { email, phone } from "@/Components/Contact";
 import { education } from "@/Components/Education";
+import { pageMetadata } from "@/app/seo";
 import PrintResume from "@/Components/PrintResume";
 import { experience, projects, resumeSkills, yearsOfExperience } from "@/app/portfolio-data";
 
-export const metadata: Metadata = { title: "Resume" };
+export const metadata: Metadata = pageMetadata({
+  title: "Resume",
+  description: `Resume of Raj Barmaiya, backend software development engineer in Mumbai with ${yearsOfExperience} years in payments, APIs, microservices and e-commerce.`,
+  path: "/resume",
+});
 
 const sectionTitle = "mt-5 mb-2.5 border-b border-[#d9dee8] pb-1 font-mono text-xs tracking-widest text-[#0f766e] uppercase";
 const row = "mt-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1";

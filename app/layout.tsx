@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import Navbar from "@/Components/Navbar";
 import SiteFx from "@/Components/SiteFx";
 import DetailChrome from "@/Components/DetailChrome";
 import { GlassTransition } from "@/Components/GlassTransition";
+import { seo } from "@/app/portfolio-data";
 import "./globals.css";
 import "./reference.css";
 import "./site.css";
@@ -14,12 +15,40 @@ const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: 
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(seo.url),
   title: {
-    default: "Raj Barmaiya – Backend Software Development Engineer",
-    template: "%s – Raj Barmaiya",
+    default: `${seo.name} – ${seo.jobTitle}`,
+    template: `%s – ${seo.name}`,
   },
-  description: "Portfolio of Raj Barmaiya, a Mumbai-based backend engineer building payments, APIs, microservices and e-commerce systems.",
+  description: seo.description,
+  applicationName: seo.siteName,
+  authors: [{ name: seo.name, url: seo.url }],
+  creator: seo.name,
+  publisher: seo.name,
+  keywords: seo.keywords,
+  category: "technology",
+  formatDetection: { email: false, address: false, telephone: false },
+  openGraph: {
+    type: "profile",
+    firstName: seo.givenName,
+    lastName: seo.familyName,
+    siteName: seo.siteName,
+    locale: seo.locale,
+    url: "/",
+    title: `${seo.name} – ${seo.jobTitle}`,
+    description: seo.description,
+  },
+  twitter: { card: "summary_large_image", title: `${seo.name} – ${seo.jobTitle}`, description: seo.description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  // Paste the Google Search Console HTML-tag token here once the property is created.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
 };
+
+export const viewport: Viewport = { themeColor: seo.themeColor };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

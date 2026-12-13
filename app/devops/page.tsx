@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/seo";
 import DetailMotion from "@/Components/DetailMotion";
 import { GlassLink } from "@/Components/GlassTransition";
 import { ArrowDown, ArrowRight, CheckCircle2, CloudUpload, Code2, GitBranch, GitPullRequest, Server, ShieldCheck } from "lucide-react";
 import { Tags } from "@/Components/PortfolioVisuals";
 import ScalingDemo from "@/Components/ScalingDemo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "DevOps & Scalability",
   description: "Raj Barmaiya’s AWS deployment workflow, load balancing, Auto Scaling, and fixed outbound IP design for payment integrations.",
-};
+  path: "/devops",
+});
 
 const docs = {
   source: "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodestarConnectionSource.html",

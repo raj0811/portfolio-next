@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/seo";
 import DetailMotion from "@/Components/DetailMotion";
 import { GlassLink } from "@/Components/GlassTransition";
 import { Code2, Image, PencilLine, Server } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AI Agents I Use",
   description: "How Raj Barmaiya uses Codex, Claude, Kiro, Copilot, and ChatGPT for engineering and creative work.",
-};
+  path: "/ai-agents",
+});
 
 const workflow = [
   {

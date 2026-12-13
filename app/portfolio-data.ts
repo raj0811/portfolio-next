@@ -625,6 +625,34 @@ export const contact = {
   resume: "/resume",
 };
 
+/** Search-engine identity. Canonical origin is the www host (the apex 308-redirects to it). */
+export const seo = {
+  url: "https://www.meetraj.online",
+  name: "Raj Barmaiya",
+  alternateNames: ["Raj P Barmaiya", "Raj Barmaiya Mumbai", "Raj Barmaiya Software Engineer"],
+  givenName: "Raj",
+  familyName: "Barmaiya",
+  jobTitle: "Backend Software Development Engineer",
+  siteName: "Raj Barmaiya — Portfolio",
+  shortName: "Raj Barmaiya",
+  locale: "en_IN",
+  city: "Mumbai",
+  region: "Maharashtra",
+  country: "IN",
+  description: "Raj Barmaiya is a Mumbai-based backend software development engineer with 3.5+ years building payment gateway integrations, APIs, microservices and e-commerce platforms with Node.js, NestJS and AWS.",
+  keywords: [
+    "Raj Barmaiya", "Raj Barmaiya portfolio", "Raj Barmaiya software engineer", "Raj Barmaiya backend developer",
+    "Raj Barmaiya Mumbai", "backend engineer Mumbai", "Node.js developer", "NestJS developer",
+    "payment gateway integration", "fintech engineer", "microservices", "AWS", "full-stack engineer",
+  ],
+  knowsAbout: ["Node.js", "NestJS", "TypeScript", "Payment gateway integration", "Microservices", "GraphQL", "MongoDB", "PostgreSQL", "AWS", "Next.js", "React"],
+  /** Profiles that should be linked to this person in search results (schema.org sameAs). */
+  sameAs: [contact.linkedin, contact.github, contact.instagram],
+  worksFor: { name: "Alpha Male", url: "https://www.alphamale.co.in/" },
+  og: { tagline: "Backend Software Development Engineer", subline: "Payments · APIs · Microservices · E‑commerce", place: "Mumbai, India", host: "meetraj.online" },
+  themeColor: "#191a1e",
+};
+
 export const site = {
   logo: "RB",
   nav: [

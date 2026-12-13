@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/seo";
 import DetailMotion from "@/Components/DetailMotion";
 import { GlassLink } from "@/Components/GlassTransition";
 import { incidents } from "@/app/portfolio-data";
 import { ArrowDown, Building2, CreditCard, Database, Globe, Lightbulb, Wallet, Wrench } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What I messed up and how I fixed it",
   description: "Recovering deleted transactions, reconciling a split-payment settlement, and restoring API access after a domain expired.",
-};
+  path: "/mistakes",
+});
 
 const icons = { "deleted-table": Database, "split-payments": Wallet, "domain-expiry": Globe } as const;
 

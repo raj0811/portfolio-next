@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/seo";
 import DetailMotion from "@/Components/DetailMotion";
 import { GlassLink } from "@/Components/GlassTransition";
 import { ArrowDown, Check, CreditCard, GitBranch, Landmark, RotateCcw } from "lucide-react";
@@ -7,10 +8,11 @@ import PaymentFlow from "@/Components/PaymentFlow";
 import { Tags } from "@/Components/PortfolioVisuals";
 import { paymentDocs } from "@/Components/payment-flow-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Fintech / Payment Gateways",
   description: "How Raj Barmaiya integrated 5+ payment gateways, standardized their APIs, and routed payments without creating duplicate attempts.",
-};
+  path: "/fintech",
+});
 
 const paymentExample = {
   orderId: "order_1042",
