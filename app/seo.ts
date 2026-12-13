@@ -67,7 +67,6 @@ export function structuredData() {
 /** Every indexable route, used by the sitemap. */
 export const indexableRoutes = [
   { path: "/", priority: 1 },
-  { path: "/resume", priority: 0.9 },
   { path: "/fintech", priority: 0.8 },
   { path: "/devops", priority: 0.8 },
   { path: "/ai-agents", priority: 0.7 },

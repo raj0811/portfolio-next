@@ -622,7 +622,7 @@ export const contact = {
   github: "https://github.com/raj0811",
   linkedin: "https://www.linkedin.com/in/raj-barmaiya-40885221b/",
   instagram: "https://www.instagram.com/raj.082000/",
-  resume: "/resume",
+  resume: "/raj-barmaiya-resume.pdf",
 };
 
 /** Search-engine identity. Canonical origin is the www host (the apex 308-redirects to it). */
@@ -720,6 +720,7 @@ export const home = {
       { label: "Instagram", href: contact.instagram, icon: "instagram" },
     ],
     secondary: { label: "See my work", id: "work" },
+    resume: { label: "View resume", href: contact.resume },
   },
   playground: {
     title: "// my_stack.physics()",

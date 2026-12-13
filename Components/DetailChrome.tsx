@@ -6,7 +6,7 @@ import { site } from "@/app/portfolio-data";
 import { GlassLink } from "./GlassTransition";
 import Text from "./home/Text";
 
-const bare = new Set(["/", "/resume"]);
+const bare = new Set(["/"]);
 
 /** Scroll progress bar, "get in touch" CTA and next-page footer for every detail page. */
 export default function DetailChrome() {

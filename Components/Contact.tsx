@@ -1,7 +1,7 @@
 ﻿import { MessageCircle } from "lucide-react";
 
-import Link from "next/link";
 import MumbaiTime from "./MumbaiTime";
+import { contact } from "@/app/portfolio-data";
 
 const profiles = [
   {
@@ -59,7 +59,7 @@ export default function Contact() {
           <div><span className="label">Socials</span><div className="soc flex-wrap">
             {profiles.map(({ name, href }) => <a key={name} href={href}>{name}</a>)}
             <a href={`https://wa.me/${phone.replace(/\D/g, "")}`}>WhatsApp</a>
-            <Link href="/resume">Resume</Link>
+            <a href={contact.resume} target="_blank" rel="noopener noreferrer">Resume</a>
           </div></div>
         </div>
       </div>

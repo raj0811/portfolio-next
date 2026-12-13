@@ -12,10 +12,10 @@
           <p>I like clear APIs, careful integrations and systems that behave well when something fails. I build reliable webhook integrations for payment workflows and enjoy mentoring other engineers.</p>
           <p>I use agentic coding tools such as Claude and Codex in my day-to-day workflow.</p>
       </div>
-      <div className="about-btn"><Link className="round fill" href="/resume">View resume</Link></div>
+      <div className="about-btn"><a className="round fill" href={contact.resume} target="_blank" rel="noopener noreferrer">View resume</a></div>
     </section>
   );
 }
 
-import Link from "next/link";
-import { yearsOfExperience } from "@/app/portfolio-data";
+
+import { contact, yearsOfExperience } from "@/app/portfolio-data";

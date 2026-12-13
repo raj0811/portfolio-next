@@ -71,6 +71,7 @@ export default function HomePage() {
               <div className="ctas">
                 <a href={`#${hero.primary.id}`} className="btn primary magnetic"><div className="fill" /><span>{hero.primary.label}</span><ArrowUpRight /></a>
                 <a href={`#${hero.secondary.id}`} className="btn ghost magnetic"><div className="fill" /><span>{hero.secondary.label}</span></a>
+                <a href={hero.resume.href} target="_blank" rel="noopener noreferrer" className="btn ghost magnetic"><div className="fill" /><span>{hero.resume.label}</span><ArrowUpRight /></a>
               </div>
               <ul className="socials" aria-label="Social links">
                 {hero.socials.map((social) => (
@@ -182,7 +183,7 @@ export default function HomePage() {
           <div className="xp">
             <div className="xp-side rv">
               <p>{experience.intro}</p>
-              <a href={contact.resume} target="_blank" rel="noopener" className="btn ghost magnetic"><div className="fill" /><span>{experience.resumeLabel}</span></a>
+              <a href={contact.resume} target="_blank" rel="noopener noreferrer" className="btn ghost magnetic"><div className="fill" /><span>{experience.resumeLabel}</span></a>
             </div>
             <div className="timeline">
               <div className="prog" aria-hidden="true" />

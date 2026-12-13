@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Baseline browser checks for existing routes. Extend with one spec per
 // animated section (see .claude/skills/*/SKILL.md testing checklists).
-const routes = ["/", "/resume"];
+const routes = ["/"];
 
 function collectErrors(page: Page) {
   const errors: string[] = [];
@@ -44,3 +44,13 @@ for (const route of routes) {
     await context.close();
   });
 }
+
+test("resume opens the PDF in a new tab from the hero, and /resume redirects to it", async ({ page, request }) => {
+  await page.goto("/");
+  const heroResume = page.locator(".hero a", { hasText: "View resume" });
+  await expect(heroResume).toHaveAttribute("href", "/raj-barmaiya-resume.pdf");
+  await expect(heroResume).toHaveAttribute("target", "_blank");
+  const pdf = await request.get("/resume");
+  expect(pdf.ok()).toBe(true);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+});
